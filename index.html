@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Gift - Unlock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5d7e3 0%, #e8c4d8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px 20px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .gift-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .heart-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .heart-icon::before {
+            content: "💗";
+            font-size: 80px;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .pin-display {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .pin-box {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #f8bbd0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            transition: all 0.3s;
+        }
+
+        .pin-box.filled::before {
+            content: "❤️";
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .key {
+            background: #fce4ec;
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #e91e63;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .key:hover {
+            background: #f8bbd0;
+            transform: scale(1.05);
+        }
+
+        .key:active {
+            transform: scale(0.95);
+        }
+
+        .key.unlock {
+            background: #e91e63;
+            color: white;
+        }
+
+        .key.unlock::before {
+            content: "🔓";
+            font-size: 28px;
+        }
+
+        @media (max-width: 480px) {
+            .gift-card {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .key {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="search-bar">untuk rahmaaa</div>
+        
+        <div class="gift-card">
+            <div class="heart-icon"></div>
+            <h1>masukkan sandi untuk buka yaaks aww rarrw</h1>
+            
+            <div class="pin-display">
+                <div class="pin-box" id="pin1"></div>
+                <div class="pin-box" id="pin2"></div>
+                <div class="pin-box" id="pin3"></div>
+                <div class="pin-box" id="pin4"></div>
+            </div>
+            
+            <div class="keypad">
+                <button class="key" onclick="addPin('1')">1</button>
+                <button class="key" onclick="addPin('2')">2</button>
+                <button class="key" onclick="addPin('3')">3</button>
+                <button class="key" onclick="addPin('4')">4</button>
+                <button class="key" onclick="addPin('5')">5</button>
+                <button class="key" onclick="addPin('6')">6</button>
+                <button class="key" onclick="addPin('7')">7</button>
+                <button class="key" onclick="addPin('8')">8</button>
+                <button class="key" onclick="addPin('9')">9</button>
+                <button class="key" onclick="clearPin()">×</button>
+                <button class="key" onclick="addPin('0')">0</button>
+                <button class="key unlock" onclick="checkPin()"></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let pin = '';
+        const correctPin = '1212'; // Ganti dengan PIN yang kamu mau
+
+        function addPin(num) {
+            if (pin.length < 4) {
+                pin += num;
+                updatePinDisplay();
+            }
+        }
+
+        function clearPin() {
+            pin = '';
+            updatePinDisplay();
+        }
+
+        function updatePinDisplay() {
+            for (let i = 1; i <= 4; i++) {
+                const box = document.getElementById('pin' + i);
+                if (i <= pin.length) {
+                    box.classList.add('filled');
+                } else {
+                    box.classList.remove('filled');
+                }
+            }
+        }
+
+        function checkPin() {
+            if (pin.length === 4) {
+                if (pin === correctPin) {
+                    // Redirect ke halaman 2
+                    window.location.href = 'page2.html';
+                } else {
+                    alert('oon 💗');
+                    clearPin();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
